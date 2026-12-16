@@ -31,7 +31,33 @@ async function api(path, options={}){
 function formBody(form){return new URLSearchParams(new FormData(form)).toString();}
 function renderDestinations(){
   $('#destinationGrid').innerHTML=destinations.slice(0,4).map((d,i)=>`<article class="destination-card"><div class="destination-photo"><img src="${d.image}" alt="${escapeHtml(d.name)} landscape" loading="lazy"><span class="destination-number">0${i+1}</span></div><div class="destination-info"><div><h3>${d.name}</h3><p>${d.region}</p></div><a class="circle-arrow" href="#planner" data-destination="${d.name}" aria-label="Plan a trip to ${d.name}">↗</a></div></article>`).join('');
-  $('#tripDestination').innerHTML='<option value="">Choose a destination</option>'+destinations.map(d=>`<option>${d.name}</option>`).join('');
+  const fromSelect = $('#tripFrom');
+const destSelect = $('#tripDestination');
+
+function populateCities() {
+  fromSelect.innerHTML = '<option value="">Choose a City</option>' +
+    destinations.map(d => `<option value="${escapeHtml(d.name)}">${escapeHtml(d.name)}</option>`).join('');
+  updateDestinationOptions();
+}
+
+function updateDestinationOptions() {
+  const selectedFrom = fromSelect.value;
+  const currentDest = destSelect.value;
+
+  destSelect.innerHTML = '<option value="">Choose a City</option>' +
+    destinations
+      .filter(d => d.name !== selectedFrom)
+      .map(d => `<option value="${escapeHtml(d.name)}">${escapeHtml(d.name)}</option>`)
+      .join('');
+
+  // Keep the previously chosen destination if it isn't the newly selected "From" city
+  if (currentDest && currentDest !== selectedFrom) {
+    destSelect.value = currentDest;
+  }
+}
+
+fromSelect.addEventListener('change', updateDestinationOptions);
+populateCities();
   $$('.circle-arrow').forEach(a=>a.addEventListener('click',()=>{$('#tripDestination').value=a.dataset.destination;}));
 }
 function renderPackages(){ $('#packageGrid').innerHTML=packages.map(p=>`<article class="package-card"><div class="package-top"><span class="package-tag">${p.tag}</span><span class="package-days">${p.days}</span></div><h3>${p.name}</h3><p>${p.description}</p><div class="package-bottom"><strong>${p.price}</strong><button type="button" data-package="${p.destination}">Explore package ↗</button></div></article>`).join('');$$('[data-package]').forEach(b=>b.addEventListener('click',()=>{ $('#tripDestination').value=b.dataset.package;location.hash='#planner';})); }
