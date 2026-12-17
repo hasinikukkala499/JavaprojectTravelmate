@@ -1,47 +1,265 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="Travel Mate - discover destinations and organize your next journey.">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Travel Mate - discover destinations, explore famous places, compare package plans and manage demo bookings.">
   <title>Travel Mate | Plan your journey</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="/css/style.css">
 </head>
 <body>
 <header class="site-header">
-  <a class="brand" href="#home"><span class="brand-mark">✦</span><span>travel<span class="brand-accent">mate</span><small>PLAN YOUR JOURNEY</small></span></a>
+  <a class="brand" href="#home">
+    <span class="brand-mark">✦</span>
+    <span>travel<span class="brand-accent">mate</span><small>PLAN YOUR JOURNEY</small></span>
+  </a>
   <button class="menu-toggle" id="menuToggle" aria-label="Open navigation">☰</button>
-  <nav id="mainNav"><a href="#home">Home</a><a href="#destinations">Destinations</a><a href="#packages">Packages</a><a href="#planner">Plan a trip</a><a href="#my-trips" class="auth-link">My trips</a></nav>
-  <div class="header-actions"><button class="btn btn-ghost" id="loginOpen">Log in</button><button class="btn btn-dark" id="registerOpen">Get started <span>↗</span></button><button class="btn btn-ghost hidden" id="logoutBtn">Log out</button></div>
-</header>
-<main>
-<section class="hero" id="home">
-  <div class="hero-photo"></div><div class="hero-shade"></div>
-  <div class="hero-content"><span class="eyebrow light">YOUR NEXT CHAPTER STARTS HERE</span><h1>Find your place<br>in the <em>world.</em></h1><p>Discover beautiful places, plan meaningful trips and keep every travel detail in one place.</p>
-    <div class="hero-actions"><a class="btn btn-white" href="#destinations">Explore destinations <span>↗</span></a><a class="text-link light-link" href="#planner">Plan your trip <span>→</span></a></div>
+  <nav id="mainNav">
+    <a href="#home">Home</a>
+    <a href="#destinations">Destinations</a>
+    <a href="#packages">Packages</a>
+    <a href="#planner">Plan a trip</a>
+    <a href="#accountArea" class="auth-link" id="navMyTrips">My trips</a>
+  </nav>
+  <div class="header-actions">
+    <button class="btn btn-ghost" id="loginOpen">Log in</button>
+    <button class="btn btn-dark" id="registerOpen">Get started <span>↗</span></button>
+    <button class="btn btn-ghost hidden" id="logoutBtn">Log out</button>
   </div>
-  <div class="hero-note"><span class="note-dot"></span> A little inspiration for your next adventure</div>
-  <div class="hero-index">01 <span>/</span> 04</div>
-</section>
-<section class="intro-band"><div><span class="eyebrow">TRAVEL, MADE SIMPLE</span><h2>Less planning stress.<br><span>More moments to remember.</span></h2></div><p>From finding a destination to organizing your itinerary, Travel Mate helps you bring your journey together with ease.</p></section>
-<section class="section" id="destinations"><div class="section-heading"><div><span class="eyebrow">PLACES TO GO</span><h2>Explore destinations</h2><p>Find a place that makes you want to pack your bags.</p></div><a class="text-link" href="#planner">Start planning <span>→</span></a></div><div class="destination-grid" id="destinationGrid"></div></section>
-<section class="package-section" id="packages"><div class="section"><div class="section-heading"><div><span class="eyebrow">MADE FOR YOUR KIND OF TRIP</span><h2>Travel packages</h2><p>Ideas to help you start planning your next getaway.</p></div></div><div class="package-grid" id="packageGrid"></div></div></section>
-<section class="planner-section" id="planner"><div class="planner-copy"><span class="eyebrow light">MAKE IT YOURS</span><h2>Your journey,<br><em>your way.</em></h2><p>Choose a destination, pick your dates and save your travel plan. You can review it anytime from your account.</p><div class="planner-points"><span>01 &nbsp; Choose where to go</span><span>02 &nbsp; Add your travel dates</span><span>03 &nbsp; Save your trip</span></div></div>
-<form class="planner-card" id="tripForm"><h3>Plan a new trip</h3><p>Start with a few simple details.<div class="form-two"><label>From<select name="from" id="tripFrom" required><option value="">Choose a City</option></select></label><label>Destination<select name="destination" id="tripDestination" required><option value="">Choose a City</option></select></label></div><div class="form-two"><label>Start date<input type="date" name="startDate" id="startDate" required></label><label>End date<input type="date" name="endDate" id="endDate" required></label></div><div class="form-two"><label>Travellers<input type="number" name="travellers" min="1" max="20" value="2" required></label><label>Travel style<select name="travelStyle"><option>Relaxing</option><option>Adventure</option><option>Family</option><option>Culture</option><option>Nature</option></select></label></div><label>Notes <span class="optional">(optional)</span><textarea name="notes" rows="3" placeholder="What would you like to do there?"></textarea></label><button class="btn btn-dark full-width" type="submit">Save my trip <span>↗</span></button><small class="form-hint">Please log in to save your trip. This demo does not purchase tickets.</small></form></section>
-<section class="account-section hidden" id="accountArea"><div class="section"><div class="section-heading"><div><span class="eyebrow">YOUR TRAVEL SPACE</span><h2>Welcome, <span id="welcomeName">traveller</span></h2><p>Your saved travel details, all together.</p></div><button class="btn btn-outline" id="refreshAccount">Refresh details ↻</button></div>
-<div class="account-tabs"><button class="tab active" data-tab="my-trips">My trips</button><button class="tab" data-tab="bookings">Booking records</button><button class="tab" data-tab="itinerary">Itinerary</button><button class="tab" data-tab="profile">Profile</button></div>
-<div class="tab-panel" id="panel-my-trips"><div id="myTripsList" class="record-list"></div></div>
-<div class="tab-panel hidden" id="panel-bookings"><div class="inline-form"><div><h3>Booking record</h3><p>Keep a note of a booking you made separately.</p></div><form id="bookingForm"><input name="service" placeholder="Service / hotel / bus" required><input name="reference" placeholder="Booking reference (optional)"><button class="btn btn-dark" type="submit">Add record</button></form></div><div id="bookingList" class="record-list"></div></div>
-<div class="tab-panel hidden" id="panel-itinerary"><div class="inline-form"><div><h3>Plan your activities</h3><p>Add places or activities to your itinerary.</p></div><form id="itineraryForm"><input name="day" placeholder="Day / date" required><input name="activity" placeholder="Activity or place" required><button class="btn btn-dark" type="submit">Add activity</button></form></div><div id="itineraryList" class="record-list"></div></div>
-<div class="tab-panel hidden" id="panel-profile"><form id="profileForm" class="profile-form"><label>Full name<input name="name" required></label><label>Email<input name="email" type="email" disabled></label><label>Phone number<input name="phone" placeholder="Enter phone number"></label><button class="btn btn-dark" type="submit">Save profile</button></form></div>
-</div></section>
-<section class="closing-cta"><span class="eyebrow light">THE WORLD IS WAITING</span><h2>Make room for<br><em>new memories.</em></h2><a class="btn btn-white" href="#planner">Plan your next trip <span>↗</span></a></section>
+</header>
+
+<main>
+  <section class="hero" id="home">
+    <div class="hero-photo"></div>
+    <div class="hero-shade"></div>
+    <div class="hero-content">
+      <span class="eyebrow light">YOUR NEXT CHAPTER STARTS HERE</span>
+      <h1>Find your place<br>in the <em>world.</em></h1>
+      <p>Discover famous landmarks, compare curated travel plans and manage room, bus, flight and train demo bookings in one place.</p>
+      <div class="hero-actions">
+        <a class="btn btn-white" href="#destinations">Explore destinations <span>↗</span></a>
+        <a class="text-link light-link" href="#packages">View travel packages <span>→</span></a>
+      </div>
+    </div>
+    <div class="hero-note"><span class="note-dot"></span> <span id="dbStatusBadge">Connected to SQLite database</span></div>
+    <div class="hero-index">01 <span>/</span> 08</div>
+  </section>
+
+  <section class="intro-band">
+    <div>
+      <span class="eyebrow">TRAVEL, MADE SIMPLE</span>
+      <h2>Less planning stress.<br><span>More moments to remember.</span></h2>
+    </div>
+    <p>Click any destination to explore its famous places, compare multi-tier travel plans, and confirm demo room, bus, flight or train bookings saved directly to your account.</p>
+  </section>
+
+  <section class="section" id="destinations">
+    <div class="section-heading">
+      <div>
+        <span class="eyebrow">PLACES TO GO</span>
+        <h2>Explore destinations</h2>
+        <p>Click any destination like Goa, Manali, Jaipur or Kerala to discover its famous places and make quick demo bookings.</p>
+      </div>
+      <a class="text-link" href="#planner">Start planning <span>→</span></a>
+    </div>
+    <div class="destination-grid" id="destinationGrid"></div>
+  </section>
+
+  <section class="package-section" id="packages">
+    <div class="section">
+      <div class="section-heading">
+        <div>
+          <span class="eyebrow">MADE FOR YOUR KIND OF TRIP</span>
+          <h2>Travel packages</h2>
+          <p>Select a destination package to compare Budget, Classic &amp; Luxury plans and book demo rooms, buses, flights or trains.</p>
+        </div>
+      </div>
+      <div class="filter-bar" id="packageFilters"></div>
+      <div class="package-grid" id="packageGrid"></div>
+    </div>
+  </section>
+
+  <section class="planner-section" id="planner">
+    <div class="planner-copy">
+      <span class="eyebrow light">MAKE IT YOURS</span>
+      <h2>Your journey,<br><em>your way.</em></h2>
+      <p>Choose your departure city and destination, pick your dates and save your travel plan. You can review it anytime from your account.</p>
+      <div class="planner-points">
+        <span>01 &nbsp; Choose departure &amp; destination</span>
+        <span>02 &nbsp; Add your travel dates</span>
+        <span>03 &nbsp; Save to SQLite &amp; manage bookings</span>
+      </div>
+    </div>
+    <form class="planner-card" id="tripForm">
+      <h3>Plan a new trip</h3>
+      <p>Start with a few simple details.</p>
+      <div class="form-two">
+        <label>From
+          <select name="from" id="tripFrom" required>
+            <option value="">Choose a City</option>
+          </select>
+        </label>
+        <label>Destination
+          <select name="destination" id="tripDestination" required>
+            <option value="">Choose a City</option>
+          </select>
+        </label>
+      </div>
+      <div class="form-two">
+        <label>Start date<input type="date" name="startDate" id="startDate" required></label>
+        <label>End date<input type="date" name="endDate" id="endDate" required></label>
+      </div>
+      <div class="form-two">
+        <label>Travellers<input type="number" name="travellers" min="1" max="20" value="2" required></label>
+        <label>Travel style
+          <select name="travelStyle">
+            <option>Relaxing</option>
+            <option>Adventure</option>
+            <option>Family</option>
+            <option>Culture</option>
+            <option>Nature</option>
+          </select>
+        </label>
+      </div>
+      <label>Notes <span class="optional">(optional)</span>
+        <textarea name="notes" rows="3" placeholder="What would you like to do there?"></textarea>
+      </label>
+      <button class="btn btn-dark full-width" type="submit">Save my trip <span>↗</span></button>
+      <small class="form-hint">Saved directly in SQLite database. Demo bookings do not process real payments.</small>
+    </form>
+  </section>
+
+  <section class="account-section hidden" id="accountArea">
+    <div class="section">
+      <div class="section-heading">
+        <div>
+          <span class="eyebrow">YOUR TRAVEL SPACE</span>
+          <h2>Welcome, <span id="welcomeName">traveller</span></h2>
+          <p>Your saved trips, demo bookings and itinerary activities stored in SQLite.</p>
+        </div>
+        <button class="btn btn-outline" id="refreshAccount">Refresh details ↻</button>
+      </div>
+      <div class="account-tabs">
+        <button class="tab active" data-tab="my-trips">My trips</button>
+        <button class="tab" data-tab="bookings">Demo bookings</button>
+        <button class="tab" data-tab="itinerary">Itinerary</button>
+        <button class="tab" data-tab="profile">Profile</button>
+      </div>
+      <div class="tab-panel" id="panel-my-trips">
+        <div id="myTripsList" class="record-list"></div>
+      </div>
+      <div class="tab-panel hidden" id="panel-bookings">
+        <div class="inline-form">
+          <div>
+            <h3>Demo booking records</h3>
+            <p>Demo bookings from Destinations &amp; Packages appear here, or add a custom booking record.</p>
+          </div>
+          <form id="bookingForm">
+            <select name="category" aria-label="Booking category">
+              <option value="Room">Room</option>
+              <option value="Bus">Bus</option>
+              <option value="Flight">Flight</option>
+              <option value="Train">Train</option>
+              <option value="Package">Package</option>
+              <option value="General">Other</option>
+            </select>
+            <input name="service" placeholder="Hotel / Bus / Flight / Train" required>
+            <input name="destination" placeholder="Destination (e.g. Goa)">
+            <input name="reference" placeholder="Reference (auto if blank)">
+            <button class="btn btn-dark" type="submit">Add booking</button>
+          </form>
+        </div>
+        <div id="bookingList" class="record-list"></div>
+      </div>
+      <div class="tab-panel hidden" id="panel-itinerary">
+        <div class="inline-form">
+          <div>
+            <h3>Plan your activities</h3>
+            <p>Add famous places from destinations or write your own schedule.</p>
+          </div>
+          <form id="itineraryForm">
+            <input name="day" placeholder="Day / date (e.g. Day 1)" required>
+            <input name="activity" placeholder="Activity or famous place" required>
+            <button class="btn btn-dark" type="submit">Add activity</button>
+          </form>
+        </div>
+        <div id="itineraryList" class="record-list"></div>
+      </div>
+      <div class="tab-panel hidden" id="panel-profile">
+        <form id="profileForm" class="profile-form">
+          <label>Full name<input name="name" required></label>
+          <label>Email<input name="email" type="email" disabled></label>
+          <label>Phone number<input name="phone" placeholder="Enter phone number"></label>
+          <button class="btn btn-dark" type="submit">Save profile</button>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <section class="closing-cta">
+    <span class="eyebrow light">THE WORLD IS WAITING</span>
+    <h2>Make room for<br><em>new memories.</em></h2>
+    <a class="btn btn-white" href="#planner">Plan your next trip <span>↗</span></a>
+  </section>
 </main>
-<footer><a class="brand footer-brand" href="#home"><span class="brand-mark">✦</span><span>travel<span class="brand-accent">mate</span><small>PLAN YOUR JOURNEY</small></span></a><p>Thoughtful planning for journeys worth remembering.</p><span>© 2026 Travel Mate · College project</span></footer>
-<div class="modal-backdrop hidden" id="authModal"><div class="auth-modal"><button class="modal-close" id="modalClose" aria-label="Close">×</button><div class="modal-brand">✦ TRAVEL MATE</div><div class="auth-switch"><button class="auth-tab active" data-auth="login">Log in</button><button class="auth-tab" data-auth="register">Create account</button></div>
-<form id="loginForm" class="auth-form"><h2>Welcome back</h2><p>Log in to continue planning.</p><label>Email address<input name="email" type="email" placeholder="you@example.com" required></label><label>Password<input name="password" type="password" placeholder="Your password" required></label><button class="btn btn-dark full-width" type="submit">Log in</button></form>
-<form id="registerForm" class="auth-form hidden"><h2>Create your account</h2><p>Your next journey starts with a plan.</p><label>Full name<input name="name" placeholder="Your name" required></label><label>Email address<input name="email" type="email" placeholder="you@example.com" required></label><label>Password<input name="password" type="password" minlength="6" placeholder="At least 6 characters" required></label><button class="btn btn-dark full-width" type="submit">Create account</button></form><p class="modal-footnote">Demo project: use a sample email and password. Data resets when the Java server restarts.</p></div></div>
+
+<footer>
+  <a class="brand footer-brand" href="#home">
+    <span class="brand-mark">✦</span>
+    <span>travel<span class="brand-accent">mate</span><small>PLAN YOUR JOURNEY</small></span>
+  </a>
+  <p>Thoughtful planning for journeys worth remembering.</p>
+  <span>© 2026 Travel Mate · Java &amp; SQLite College Mini Project</span>
+</footer>
+
+<!-- Destination Explorer Modal (Famous Places + Quick Demo Booking) -->
+<div class="modal-backdrop hidden" id="destinationModal" role="dialog" aria-modal="true" aria-labelledby="destModalTitle">
+  <div class="detail-modal">
+    <button class="modal-close" id="destModalClose" aria-label="Close">×</button>
+    <div id="destModalBody"></div>
+  </div>
+</div>
+
+<!-- Travel Package Modal (Destination Plans + Room / Bus / Flight / Train Demo Bookings) -->
+<div class="modal-backdrop hidden" id="packageModal" role="dialog" aria-modal="true" aria-labelledby="pkgModalTitle">
+  <div class="detail-modal">
+    <button class="modal-close" id="pkgModalClose" aria-label="Close">×</button>
+    <div id="pkgModalBody"></div>
+  </div>
+</div>
+
+<!-- Auth Modal -->
+<div class="modal-backdrop hidden" id="authModal" role="dialog" aria-modal="true">
+  <div class="auth-modal">
+    <button class="modal-close" id="modalClose" aria-label="Close">×</button>
+    <div class="modal-brand">✦ TRAVEL MATE</div>
+    <div class="auth-switch">
+      <button class="auth-tab active" data-auth="login">Log in</button>
+      <button class="auth-tab" data-auth="register">Create account</button>
+    </div>
+    <form id="loginForm" class="auth-form">
+      <h2>Welcome back</h2>
+      <p>Log in to save trips, itineraries and demo bookings.</p>
+      <label>Email address<input name="email" type="email" placeholder="you@example.com" required></label>
+      <label>Password<input name="password" type="password" placeholder="Your password" required></label>
+      <button class="btn btn-dark full-width" type="submit">Log in</button>
+    </form>
+    <form id="registerForm" class="auth-form hidden">
+      <h2>Create your account</h2>
+      <p>Your next journey starts with a plan.</p>
+      <label>Full name<input name="name" placeholder="Your name" required></label>
+      <label>Email address<input name="email" type="email" placeholder="you@example.com" required></label>
+      <label>Password<input name="password" type="password" minlength="6" placeholder="At least 6 characters" required></label>
+      <button class="btn btn-dark full-width" type="submit">Create account</button>
+    </form>
+    <p class="modal-footnote">Connected to SQLite database (<code>travelmate.db</code>). Accounts, trips, demo bookings &amp; itineraries are saved persistently.</p>
+  </div>
+</div>
+
 <div class="toast" id="toast" role="status"></div>
 <script src="/js/app.js"></script>
-</body></html>
+</body>
+</html>
